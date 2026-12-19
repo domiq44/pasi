@@ -246,4 +246,20 @@ typedef struct
  * dans l'ecran d'aide de l'UI). */
 #define PASI_VERSION "1.0.0"
 
+/**
+ * @brief Initialise un contexte App fraîchement alloué.
+ * @param app[in,out] contexte d'exécution (non NULL, déjà alloué).
+ * @details Met toute la structure à zéro, active l'exécution (running = 1)
+ * et définit le budget de pas par défaut (DEFAULT_MAX_STEPS).
+ */
+void app_init(App* app);
+
+/**
+ * @brief Détruit un contexte App et libère ses ressources heap.
+ * @param app[in,out] contexte d'exécution (non NULL).
+ * @details Libère les tableaux et enregistrements (app_release_arrays) ainsi
+ *         que la valeur de retour d'enregistrement (clear_record_retval).
+ */
+void app_destroy(App* app);
+
 #endif

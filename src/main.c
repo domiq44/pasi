@@ -51,7 +51,7 @@ int main(int argc, char** argv)
     fprintf(stderr, "%s: allocation memoire impossible\n", argv[0]);
     return 1;
   }
-  app_ptr->max_steps = DEFAULT_MAX_STEPS;
+  app_init(app_ptr);
   int arg_idx = 1;
   const char* file_path = NULL;
   int status = 0;

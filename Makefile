@@ -20,7 +20,7 @@ BUILD_DIR := build
 APP_BIN ?= pasi
 
 # Fichiers sources de production et cœur (hors point d'entrée)
-SRC = src/expr.c src/expr_utils.c src/expr_primary.c src/expr_unary.c src/expr_binary.c src/parser.c src/parser_classify.c src/parser_normalize.c src/parser_records.c src/parser_routines.c src/parser_blocks.c src/parser_extract.c src/parser_decl.c src/parser_utils.c src/vm.c src/vm_vars.c src/vm_routines.c src/vm_io.c src/vm_errors.c src/log.c src/main.c src/utils.c src/config.c src/ui.c src/ui_event.c src/exec_control.c src/clipboard.c src/resize.c src/file.c src/file_browser.c src/batch.c
+SRC = src/app.c src/expr.c src/expr_utils.c src/expr_primary.c src/expr_unary.c src/expr_binary.c src/parser.c src/parser_classify.c src/parser_normalize.c src/parser_records.c src/parser_routines.c src/parser_blocks.c src/parser_extract.c src/parser_decl.c src/parser_utils.c src/vm.c src/vm_vars.c src/vm_routines.c src/vm_io.c src/vm_errors.c src/log.c src/main.c src/utils.c src/config.c src/ui.c src/ui_event.c src/exec_control.c src/clipboard.c src/resize.c src/file.c src/file_browser.c src/batch.c
 CORE_SRC = $(filter-out src/main.c,$(SRC))
 
 # Cœur sans UI : mêmes sources moins la couche ncurses (ui, ui_event,
