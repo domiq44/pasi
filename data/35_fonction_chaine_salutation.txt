@@ -1,0 +1,15 @@
+Algorithme FonctionChaineSalutation
+Fonction salutation(nom : chaine) : chaine
+    Retourner "Bonjour " + nom
+FinFonction
+Fonction presentation(nom : chaine, age : entier) : chaine
+    Retourner "Bonjour " + nom + ", tu as " + age + " ans"
+FinFonction
+Variable nom : chaine
+Variable age : entier
+Debut
+    nom <- "Alice"
+    age <- 20
+    Afficher salutation(nom)
+    Afficher presentation("Bob", 15)
+Fin

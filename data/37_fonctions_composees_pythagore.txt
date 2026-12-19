@@ -1,0 +1,16 @@
+Algorithme FonctionsComposeesPythagore
+Fonction carre(a : entier) : entier
+    Retourner a * a
+FinFonction
+Fonction sommeCarrees(a : entier, b : entier) : entier
+    Retourner carre(a) + carre(b)
+FinFonction
+Variable a, b, s : entier
+Debut
+    a <- 3
+    b <- 4
+    s <- sommeCarrees(a, b)
+    Afficher "a au carre : ", carre(a)
+    Afficher "b au carre : ", carre(b)
+    Afficher "Somme des carres : ", s
+Fin

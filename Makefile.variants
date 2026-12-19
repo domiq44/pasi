@@ -1,0 +1,44 @@
+# =====================================================================
+# Makefile.variants — Règles de compilation générées par variante
+#
+# $(eval $(call variant,<NOM>,<sousdir>,<cflags>,<srcs>,<test-srcs>))
+#
+# <NOM>       : préfixe des variables générées (ex: SAN, TSAN, COV)
+# <sousdir>   : sous-répertoire sous build/ (ex: obj-san, obj-tsan)
+# <cflags>    : drapeaux de compilation pour cette variante
+# <srcs>      : liste des sources de production (src/*.c)
+# <test-srcs> : liste des sources de tests (tests/*.c + test_runner.c)
+#
+# Génère :
+#   <NOM>_OBJ_DIR        : répertoire des objets (build/<sousdir>)
+#   <NOM>_PROD_OBJS      : objets de production
+#   <NOM>_TEST_OBJS      : objets de tests (+ test_framework)
+#   Règles de compilation pour chaque répertoire
+#   Ajoute le répertoire à ALL_OBJ_DIRS
+# =====================================================================
+
+define variant
+$(1)_OBJ_DIR := $(BUILD_DIR)/$(2)
+$(1)_PROD_OBJS := $$(patsubst src/%.c,$$($(1)_OBJ_DIR)/%.o,$(4))
+$(1)_TEST_OBJS := $$(patsubst tests/%.c,$$($(1)_OBJ_DIR)/tests/%.o,$(5)) $$($(1)_OBJ_DIR)/tests/unity_support.o $$($(1)_OBJ_DIR)/unity.o $$($(1)_OBJ_DIR)/unity_fixture.o $$($(1)_OBJ_DIR)/unity_memory.o
+
+$$($(1)_OBJ_DIR)/%.o: src/%.c | $$($(1)_OBJ_DIR)
+	$$(CC) $(3) -MMD -MP -c $$< -o $$@
+
+$$($(1)_OBJ_DIR)/tests/%.o: tests/%.c | $$($(1)_OBJ_DIR)/tests
+	$$(CC) $(3) -MMD -MP -c $$< -o $$@
+
+$$($(1)_OBJ_DIR)/tests/unity_support.o: $$(TEST_SUPPORT)/unity_support.c | $$($(1)_OBJ_DIR)/tests
+	$$(CC) $(3) -MMD -MP -c $$< -o $$@
+
+$$($(1)_OBJ_DIR)/unity.o: vendor/unity/unity.c | $$($(1)_OBJ_DIR)
+	$$(CC) $(3) -MMD -MP -c $$< -o $$@
+
+$$($(1)_OBJ_DIR)/unity_fixture.o: vendor/unity/unity_fixture.c | $$($(1)_OBJ_DIR)
+	$$(CC) $(3) -MMD -MP -c $$< -o $$@
+
+$$($(1)_OBJ_DIR)/unity_memory.o: vendor/unity/unity_memory.c | $$($(1)_OBJ_DIR)
+	$$(CC) $(3) -MMD -MP -c $$< -o $$@
+
+ALL_OBJ_DIRS += $$($(1)_OBJ_DIR) $$($(1)_OBJ_DIR)/tests
+endef

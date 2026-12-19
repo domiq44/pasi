@@ -1,0 +1,11 @@
+Algorithme TableMultiplicationPaires
+Variable nombre, i, resultat : entier
+Debut
+nombre <- 7
+Pour i de 1 a 10
+    Si i % 2 = 0 Alors
+        resultat <- nombre * i
+        Afficher nombre, "x", i, "=", resultat
+    FinSi
+FinPour
+Fin

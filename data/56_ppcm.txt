@@ -1,0 +1,20 @@
+Algorithme Ppcm
+Fonction pgcd(a : entier, b : entier) : entier
+    Variable r : entier
+    TantQue b <> 0 Faire
+        r <- a % b
+        a <- b
+        b <- r
+    FinTantQue
+    Retourner a
+FinFonction
+Fonction ppcm(a : entier, b : entier) : entier
+    Retourner a * b div pgcd(a, b)
+FinFonction
+Variable a, b, r : entier
+Debut
+    a <- 12
+    b <- 18
+    r <- ppcm(a, b)
+    Afficher "Ppcm : ", r
+Fin

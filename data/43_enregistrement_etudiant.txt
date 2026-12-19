@@ -1,0 +1,20 @@
+Algorithme EnregistrementEtudiant
+Type Etudiant est Enregistrement
+    Variable nom : chaine
+    Variable age : entier
+    Variable moyenne : reel
+FinEnregistrement
+Variable e : Etudiant
+Debut
+    e.nom <- "Alice"
+    e.age <- 20
+    e.moyenne <- 14.5
+    Afficher "Nom : ", e.nom
+    Afficher "Age : ", e.age
+    Afficher "Moyenne : ", e.moyenne
+    Si e.moyenne >= 10 Alors
+        Afficher "Admis"
+    Sinon
+        Afficher "Non admis"
+    FinSi
+Fin

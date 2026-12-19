@@ -1,0 +1,13 @@
+pasi
+tests/test_runner
+pasi-san
+tests/test_runner-san
+*.o
+build/coverage/
+*.gcno
+*.gcda
+*.gcov
+*.gcov.json.gz
+build/fuzz_parser
+build/fuzz_corpus/
+build/

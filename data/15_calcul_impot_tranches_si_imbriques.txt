@@ -1,0 +1,34 @@
+Algorithme CalculImpotTranches
+Variable revenu, taux, impot, revenuNet : reel
+Variable tranche : chaine
+Debut
+revenu <- 32000
+Si revenu <= 10000 Alors
+    taux <- 0
+    tranche <- "0%"
+Sinon
+    Si revenu <= 25000 Alors
+        taux <- 11
+        tranche <- "11%"
+    Sinon
+        Si revenu <= 50000 Alors
+            taux <- 30
+            tranche <- "30%"
+        Sinon
+            Si revenu <= 100000 Alors
+                taux <- 41
+                tranche <- "41%"
+            Sinon
+                taux <- 45
+                tranche <- "45%"
+            FinSi
+        FinSi
+    FinSi
+FinSi
+impot <- revenu * taux / 100
+revenuNet <- revenu - impot
+Afficher "Revenu brut:", revenu
+Afficher "Tranche:", tranche
+Afficher "Impot:", impot
+Afficher "Revenu net:", revenuNet
+Fin

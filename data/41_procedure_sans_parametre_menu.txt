@@ -1,0 +1,14 @@
+Algorithme ProcedureSansParametreMenu
+Procedure afficherMenu()
+    Afficher "=== Menu ==="
+    Afficher "1. Ajouter"
+    Afficher "2. Quitter"
+FinProcedure
+Variable choix : entier
+Debut
+    afficherMenu()
+    choix <- 2
+    Si choix = 2 Alors
+        Afficher "Vous avez choisi : Quitter"
+    FinSi
+Fin

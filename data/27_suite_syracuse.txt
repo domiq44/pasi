@@ -1,0 +1,18 @@
+Algorithme SuiteSyracuse
+Variable n, etapes : entier
+Debut
+Afficher "Entier de depart : "
+Lire n
+etapes <- 0
+Afficher "Suite : ", n
+TantQue n <> 1 Faire
+    Si n % 2 = 0 Alors
+        n <- n / 2
+    Sinon
+        n <- 3 * n + 1
+    FinSi
+    Afficher n
+    etapes <- etapes + 1
+FinTantQue
+Afficher "Etapes : ", etapes
+Fin

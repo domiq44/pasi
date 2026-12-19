@@ -1,0 +1,26 @@
+Algorithme GeometrieRectangleComplet
+Enregistrement Rectangle
+    Variable longueur : reel
+    Variable largeur : reel
+FinEnregistrement
+Fonction perimetre(r : Rectangle) : reel
+    Retourner 2 * (r.longueur + r.largeur)
+FinFonction
+Fonction aire(r : Rectangle) : reel
+    Retourner r.longueur * r.largeur
+FinFonction
+Procedure afficherRectangle(r : Rectangle)
+    Afficher "Longueur : ", r.longueur
+    Afficher "Largeur : ", r.largeur
+    Afficher "Perimetre : ", perimetre(r)
+    Afficher "Aire : ", aire(r)
+FinProcedure
+Variable rect : Rectangle
+Debut
+    rect.longueur <- 5
+    rect.largeur <- 3
+    afficherRectangle(rect)
+    Si aire(rect) > 10 Alors
+        Afficher "Grand rectangle"
+    FinSi
+Fin

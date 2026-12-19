@@ -1,0 +1,13 @@
+Algorithm Matrice3x3
+Variable m[3][3] : entier
+Variable i, j, s : entier
+Begin
+    s <- 0
+    Pour i de 0 a 2
+        Pour j de 0 a 2
+            m[i][j] <- i * 3 + j + 1
+            s <- s + m[i][j]
+        FinPour
+    FinPour
+    Afficher s
+End

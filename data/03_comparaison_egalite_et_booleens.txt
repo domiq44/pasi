@@ -1,0 +1,20 @@
+Algorithme ComparaisonEgaliteEtBooleens
+Variable age : entier
+Variable majeur : booleen
+Variable reponse : booleen
+Debut
+age <- 17
+majeur = age >= 18
+Afficher "Majeur:", majeur
+Si age = 18 Alors
+    Afficher "Exactement 18 ans"
+Sinon
+    Si age > 18 Alors
+        Afficher "Plus de 18 ans"
+    Sinon
+        Afficher "Moins de 18 ans"
+    FinSi
+FinSi
+reponse <- majeur et Vrai ou non majeur
+Afficher "Verification:", reponse
+Fin

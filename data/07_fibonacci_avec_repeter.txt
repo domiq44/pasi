@@ -1,0 +1,15 @@
+Algorithme FibonacciAvecRepeter
+Variable a, b, suivant, compteur : entier
+Debut
+a <- 0
+b <- 1
+compteur <- 0
+Afficher "Suite de Fibonacci:"
+Repeter
+    Afficher a
+    suivant <- a + b
+    a <- b
+    b <- suivant
+    compteur <- compteur + 1
+Jusqu'a compteur >= 10
+Fin

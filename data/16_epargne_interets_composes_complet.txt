@@ -1,0 +1,57 @@
+Algorithme EpargneInteretsComposes
+Variable capital, apportMensuel, tauxAnnuel, objectif : reel
+Variable solde, totalVerse, interets, gains, interetMensuel : reel
+Variable annees, annee, mois, nbMois, retraits : entier
+Variable objectifAtteint : booleen
+Debut
+Afficher "Capital initial:"
+Lire capital
+Afficher "Apport mensuel:"
+Lire apportMensuel
+Afficher "Taux annuel en pourcent:"
+Lire tauxAnnuel
+Afficher "Nombre d annees:"
+Lire annees
+Afficher "Objectif:"
+Lire objectif
+solde <- capital
+totalVerse <- capital
+annee <- 1
+TantQue annee <= annees Faire
+    mois <- 1
+    TantQue mois <= 12 Faire
+        interetMensuel <- solde * tauxAnnuel / 1200
+        solde <- solde + interetMensuel + apportMensuel
+        totalVerse <- totalVerse + apportMensuel
+        nbMois <- (annee - 1) * 12 + mois
+        Si nbMois % 3 = 0 Alors
+            Afficher "Mois", nbMois, "solde:", solde
+        FinSi
+        mois <- mois + 1
+    FinTantQue
+    Afficher "Fin annee", annee, "solde:", solde
+    annee <- annee + 1
+FinTantQue
+gains <- solde - totalVerse
+objectifAtteint <- solde >= objectif
+Si objectifAtteint et gains > 0 Alors
+    Afficher "Objectif atteint, gains:", gains
+Sinon
+    Si objectifAtteint Alors
+        Afficher "Objectif atteint sans gains"
+    Sinon
+        Afficher "Objectif non atteint, gains:", gains
+    FinSi
+FinSi
+retraits <- 0
+TantQue solde >= objectif Faire
+    solde <- solde - 1000
+    retraits <- retraits + 1
+FinTantQue
+Afficher "Retraits de 1000 possibles:", retraits
+Afficher "Solde apres retraits:", solde
+Afficher "Total verse:", totalVerse
+Repeter
+    Afficher "Simulation terminee"
+Jusqu'a retraits >= 0
+Fin

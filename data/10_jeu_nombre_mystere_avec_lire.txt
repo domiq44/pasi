@@ -1,0 +1,18 @@
+Algorithme JeuNombreMystere
+Variable nombreSecret, proposition, essais : entier
+Debut
+nombreSecret <- 42
+essais <- 0
+Afficher "Devine le nombre mystere:"
+Lire proposition
+TantQue proposition <> nombreSecret Faire
+    essais <- essais + 1
+    Si proposition < nombreSecret Alors
+        Afficher "Trop petit"
+    Sinon
+        Afficher "Trop grand"
+    FinSi
+    Lire proposition
+FinTantQue
+Afficher "Bravo ! Nombre trouve en", essais + 1, "essais"
+Fin

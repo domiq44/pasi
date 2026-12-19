@@ -1,0 +1,159 @@
+name: CI
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+  schedule:
+    # Weekly full run (incl. fuzz job below) to catch slow drifts
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+
+      - name: Debug .clang-tidy
+        run: cat .clang-tidy
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential libncurses5-dev libncursesw5-dev \
+            clang-format clang-tidy cppcheck
+
+      - name: Build
+        run: make
+
+      - name: Run tests
+        run: make test
+
+      - name: Run integration tests (batch exit codes)
+        run: make test-integration
+
+      - name: UI smoke test (pty)
+        run: make test-ui
+
+      - name: Format check
+        run: make format && git diff --exit-code
+
+      - name: Lint
+        # Blocking: WarningsAsErrors is '*' in .clang-tidy; propagate the
+        # exit code instead of masking it behind head.
+        run: |
+          status=0
+          make lint > lint.log 2>&1 || status=$?
+          cat lint.log
+          exit $status
+
+      - name: Cppcheck
+        run: make cppcheck
+
+      - name: Sanitize
+        run: make sanitize
+
+      - name: "Coverage (gate seuils bloquants tests/coverage_check.py)"
+        run: make coverage
+
+      - name: Markdown lint
+        run: npx --yes markdownlint-cli@0.50.1 "**/*.md"
+
+  sanitize-from-clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential libncurses5-dev libncursesw5-dev
+
+      - name: Sanitize from a clean tree
+        run: make clean && make sanitize
+
+  tsan:
+    # ThreadSanitizer sur le runner complet : couvre le thread pas a pas
+    # (exec_control) et le hand-off Lire entre worker et thread UI.
+    # gcc (build-essential) fournit libtsan2 pour -fsanitize=thread.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential libncurses5-dev libncursesw5-dev
+
+      - name: ThreadSanitizer tests
+        run: make tsan
+
+  test-matrix:
+    # Build + tests unitaires sous gcc et clang.
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        compiler: [gcc, clang]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential libncurses5-dev libncursesw5-dev \
+            ${{ matrix.compiler }}
+
+      - name: Build and test (${{ matrix.compiler }})
+        run: |
+          export CC=${{ matrix.compiler }}
+          make clean && make test
+
+  fuzz:
+    # Fuzzing libFuzzer + ASan/UBSan (30 s) sur push et chaque semaine.
+    # Corpus restauré entre runs (actions/cache, cle unique + prefixe).
+    # Artefact upload en cas d'echec (actions/upload-artifact, 30 jours).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang build-essential libncurses5-dev libncursesw5-dev
+
+      # Corpus persiste entre runs : cle unique par run (sauvegarde a chaque
+      # fois), restauration sur le prefixe pour retrouver le plus recent.
+      - name: Restore fuzz corpus
+        uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: build/fuzz_corpus
+          key: fuzz-corpus-${{ github.run_id }}
+          restore-keys: |
+            fuzz-corpus-
+
+      - name: Fuzz parser/VM (libFuzzer + ASan/UBSan, 30 s)
+        run: make fuzz
+
+      - name: Upload fuzz corpus on failure
+        if: failure()
+        uses: actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882 # v4.4.3
+        with:
+          name: fuzz-corpus-${{ github.run_id }}
+          path: build/fuzz_corpus/
+          if-no-files-found: ignore
+          retention-days: 30

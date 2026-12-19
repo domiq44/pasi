@@ -1,0 +1,13 @@
+Algorithme RepeterJusquaSentinelle
+Variable valeur, somme : entier
+Debut
+somme <- 0
+Repeter
+    Afficher "Entrez un nombre (0 pour finir) : "
+    Lire valeur
+    Si valeur <> 0 Alors
+        somme <- somme + valeur
+    FinSi
+Jusqu'a valeur = 0
+Afficher "Somme totale : ", somme
+Fin

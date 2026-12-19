@@ -1,0 +1,22 @@
+Algorithme CompteurOccurrences
+Variable nombre, chiffre, compteur, temp, reste : entier
+Debut
+Afficher "Nombre : "
+Lire nombre
+Afficher "Chiffre a chercher (0-9) : "
+Lire chiffre
+compteur <- 0
+temp <- nombre
+Si temp = 0 et chiffre = 0 Alors
+    compteur <- 1
+Sinon
+    TantQue temp > 0 Faire
+        reste <- temp % 10
+        Si reste = chiffre Alors
+            compteur <- compteur + 1
+        FinSi
+        temp <- (temp - reste) / 10
+    FinTantQue
+FinSi
+Afficher "Occurrences : ", compteur
+Fin

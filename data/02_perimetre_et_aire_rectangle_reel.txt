@@ -1,0 +1,10 @@
+Algorithme PerimetreEtAireRectangle
+Variable longueur, largeur, perimetre, aire : reel
+Debut
+longueur <- 12.5
+largeur <- 4.2
+perimetre <- 2 * (longueur + largeur)
+aire <- longueur * largeur
+Afficher "Perimetre:", perimetre
+Afficher "Aire:", aire
+Fin

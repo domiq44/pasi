@@ -1,0 +1,19 @@
+Algorithme PuissanceRapide
+Fonction puissance(base : entier, exposant : entier) : entier
+    Si exposant = 0 Alors
+        Retourner 1
+    Sinon
+        Si exposant % 2 = 0 Alors
+            Retourner puissance(base * base, exposant / 2)
+        Sinon
+            Retourner base * puissance(base * base, (exposant - 1) / 2)
+        FinSi
+    FinSi
+FinFonction
+Variable b, e, r : entier
+Debut
+    b <- 2
+    e <- 10
+    r <- puissance(b, e)
+    Afficher "Resultat : ", r
+Fin

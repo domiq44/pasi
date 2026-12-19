@@ -1,0 +1,17 @@
+Algorithme FibonacciRecursif
+Fonction fibonacci(n : entier) : entier
+    Si n <= 0 Alors
+        Retourner 0
+    Sinon
+        Si n = 1 Alors
+            Retourner 1
+        Sinon
+            Retourner fibonacci(n - 1) + fibonacci(n - 2)
+        FinSi
+    FinSi
+FinFonction
+Variable r : entier
+Debut
+    r <- fibonacci(10)
+    Afficher "Fibonacci de 10 : ", r
+Fin

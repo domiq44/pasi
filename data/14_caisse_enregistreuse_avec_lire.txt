@@ -1,0 +1,31 @@
+Algorithme CaisseEnregistreuse
+Variable prix, quantite, paye : reel
+Variable total, remise, totalTTC, monnaie : reel
+Debut
+total <- 0
+remise <- 0
+Afficher "Prix du premier article (0 pour terminer):"
+Lire prix
+TantQue prix <> 0 Faire
+    Afficher "Quantite:"
+    Lire quantite
+    total <- total + prix * quantite
+    Afficher "Sous-total:", total
+    Afficher "Prix de l'article suivant (0 pour terminer):"
+    Lire prix
+FinTantQue
+Si total >= 100 Alors
+    remise <- total * 0.1
+    Afficher "Remise de 10%:", remise
+FinSi
+totalTTC <- (total - remise) * 1.2
+Afficher "Total TTC:", totalTTC
+Afficher "Montant paye:"
+Lire paye
+monnaie <- paye - totalTTC
+Si monnaie >= 0 Alors
+    Afficher "Monnaie a rendre:", monnaie
+Sinon
+    Afficher "Montant insuffisant"
+FinSi
+Fin

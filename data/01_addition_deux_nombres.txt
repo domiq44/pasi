@@ -1,0 +1,8 @@
+Algorithme AdditionDeuxNombres
+Variable a, b, somme : entier
+Debut
+a <- 17
+b <- 25
+somme <- a + b
+Afficher "Somme:", somme
+Fin

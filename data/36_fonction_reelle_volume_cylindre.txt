@@ -1,0 +1,18 @@
+Algorithme FonctionsReellesCylindre
+Fonction aireBase(r : reel) : reel
+    Variable pi : reel
+    pi <- 3.14
+    Retourner pi * r * r
+FinFonction
+Fonction volumeCylindre(r : reel, h : reel) : reel
+    Variable pi : reel
+    pi <- 3.14
+    Retourner pi * r * r * h
+FinFonction
+Variable rayon, hauteur : reel
+Debut
+    rayon <- 2
+    hauteur <- 5
+    Afficher "Aire de la base : ", aireBase(rayon)
+    Afficher "Volume : ", volumeCylindre(rayon, hauteur)
+Fin

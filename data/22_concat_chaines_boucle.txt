@@ -1,0 +1,16 @@
+Algorithme ConcatChainesBoucle
+Variable i : entier
+Variable phrase, mot : chaine
+Debut
+phrase <- ""
+Pour i de 1 a 5
+    Afficher "Entrez le mot ", i, " : "
+    Lire mot
+    Si i = 1 Alors
+        phrase <- mot
+    Sinon
+        phrase <- phrase + " " + mot
+    FinSi
+FinPour
+Afficher "Phrase complete : ", phrase
+Fin
