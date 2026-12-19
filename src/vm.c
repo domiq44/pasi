@@ -69,7 +69,7 @@ static void exec_else_stmt(App* app, Stmt* stmt)
 
 static void exec_endif_stmt(App* app, Stmt* stmt)
 {
-  (void)stmt;
+  (void) stmt;
   app->pc++;
 }
 
@@ -105,7 +105,7 @@ static void exec_endwhile_stmt(App* app, Stmt* stmt)
 
 static void exec_repeat_stmt(App* app, Stmt* stmt)
 {
-  (void)stmt;
+  (void) stmt;
   app->pc++;
 }
 
