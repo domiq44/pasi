@@ -1,0 +1,26 @@
+Algorithme TriBulles
+Variable t[5] : entier
+Variable i, j, temp, echange, passe : entier
+Debut
+t[0] <- 5
+t[1] <- 2
+t[2] <- 8
+t[3] <- 1
+t[4] <- 9
+Afficher "Avant tri : ", t[0], " ", t[1], " ", t[2], " ", t[3], " ", t[4]
+passe <- 1
+echange <- 1
+TantQue passe <= 4 et echange = 1 Faire
+    echange <- 0
+    Pour j de 0 a 4 - passe
+        Si t[j] > t[j + 1] Alors
+            temp <- t[j]
+            t[j] <- t[j + 1]
+            t[j + 1] <- temp
+            echange <- 1
+        FinSi
+    FinPour
+    passe <- passe + 1
+FinTantQue
+Afficher "Apres tri : ", t[0], " ", t[1], " ", t[2], " ", t[3], " ", t[4]
+Fin

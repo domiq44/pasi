@@ -1,0 +1,22 @@
+Algorithme ArticleValeurStock
+Enregistrement Article
+    Variable nom : chaine
+    Variable prix : reel
+    Variable quantite : entier
+FinEnregistrement
+Fonction valeurStock(a : Article) : reel
+    Retourner a.prix * a.quantite
+FinFonction
+Procedure afficherArticle(a : Article)
+    Afficher "Nom : ", a.nom
+    Afficher "Prix : ", a.prix
+    Afficher "Quantite : ", a.quantite
+    Afficher "Valeur : ", valeurStock(a)
+FinProcedure
+Variable article : Article
+Debut
+    article.nom <- "Stylo"
+    article.prix <- 2.5
+    article.quantite <- 12
+    afficherArticle(article)
+Fin

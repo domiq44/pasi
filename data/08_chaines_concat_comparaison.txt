@@ -1,0 +1,17 @@
+Algorithme ChainesConcatEtComparaison
+Variable prenom : chaine
+Variable nom : string
+Variable message : chaine
+Variable egal : booleen
+Debut
+prenom <- "Alice"
+nom <- "Dupont"
+message <- "Bonjour " + prenom + " " + nom + " !"
+Afficher message
+egal <- prenom = "Alice"
+Afficher "Prenom egal a Alice:", egal
+Si nom <> "Durand" Alors
+    Afficher "Nom different de Durand"
+FinSi
+Afficher "liste, complete"
+Fin

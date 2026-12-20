@@ -1,0 +1,23 @@
+Algorithme MoyenneNotesReelAccentue
+Variable nbNotes, i : entier
+Variable note, somme, moyenne : réel
+Debut
+somme <- 0
+i <- 1
+Afficher "Nombre de notes:"
+Lire nbNotes
+TantQue i <= nbNotes Faire
+    Afficher "Note", i, ":"
+    Lire note
+    somme <- somme + note
+    i <- i + 1
+FinTantQue
+moyenne <- somme / nbNotes
+Afficher "Somme:", somme
+Afficher "Moyenne:", moyenne
+Si moyenne >= 10 Alors
+    Afficher "Moyenne superieure ou egale a 10"
+Sinon
+    Afficher "Moyenne inferieure a 10"
+FinSi
+Fin

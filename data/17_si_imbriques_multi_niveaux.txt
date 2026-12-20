@@ -1,0 +1,26 @@
+Algorithme SiImbriquesMultiNiveaux
+Variable age : entier
+Variable statut : chaine
+Variable revenu : reel
+Debut
+age <- 25
+revenu <- 45000.0
+statut <- "etudiant"
+Si age >= 18 Alors
+    Si revenu > 50000 Alors
+        Si statut = "salarie" Alors
+            Afficher "Tranche A : Impot 30%"
+        Sinon
+            Afficher "Tranche B : Impot 25%"
+        FinSi
+    Sinon
+        Si statut = "etudiant" Alors
+            Afficher "Exonere etudiant"
+        Sinon
+            Afficher "Tranche C : Impot 15%"
+        FinSi
+    FinSi
+Sinon
+    Afficher "Mineur : aucune imposition"
+FinSi
+Fin

@@ -1,0 +1,14 @@
+Algorithme FonctionsCarreCube
+Fonction carre(a : entier) : entier
+    Retourner a * a
+FinFonction
+Fonction cube(a : entier) : entier
+    Retourner a * a * a
+FinFonction
+Variable r : entier
+Debut
+    r <- carre(5) + cube(2)
+    Afficher "Carre de 4 : ", carre(4)
+    Afficher "Cube de 4 : ", cube(4)
+    Afficher "Resultat : ", r
+Fin

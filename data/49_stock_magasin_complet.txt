@@ -1,0 +1,65 @@
+Algorithme StockMagasinComplet
+Enregistrement Produit
+    Variable nom : chaine
+    Variable prix : reel
+    Variable stock : entier
+    Variable seuil : entier
+FinEnregistrement
+Fonction valeurStock(p : Produit) : reel
+    Retourner p.prix * p.stock
+FinFonction
+Fonction enReappro(p : Produit) : booleen
+    Retourner p.stock <= p.seuil
+FinFonction
+Procedure afficherProduit(p : Produit)
+    Afficher "Nom : ", p.nom
+    Afficher "Prix : ", p.prix
+    Afficher "Stock : ", p.stock
+    Si enReappro(p) Alors
+        Afficher "Reapprovisionnement urgent"
+    Sinon
+        Afficher "Stock correct"
+    FinSi
+    Afficher "Valeur : ", valeurStock(p)
+FinProcedure
+Variable p1, p2, p3, p4 : Produit
+Variable total : reel
+Variable nbReappro : entier
+Debut
+    p1.nom <- "Stylo"
+    p1.prix <- 2.5
+    p1.stock <- 12
+    p1.seuil <- 5
+    p2.nom <- "Cahier"
+    p2.prix <- 4
+    p2.stock <- 3
+    p2.seuil <- 5
+    p3.nom <- "Regle"
+    p3.prix <- 1.5
+    p3.stock <- 20
+    p3.seuil <- 10
+    p4.nom <- "Gomme"
+    p4.prix <- 0.5
+    p4.stock <- 2
+    p4.seuil <- 4
+    afficherProduit(p1)
+    afficherProduit(p2)
+    afficherProduit(p3)
+    afficherProduit(p4)
+    total <- valeurStock(p1) + valeurStock(p2) + valeurStock(p3) + valeurStock(p4)
+    nbReappro <- 0
+    Si enReappro(p1) Alors
+        nbReappro <- nbReappro + 1
+    FinSi
+    Si enReappro(p2) Alors
+        nbReappro <- nbReappro + 1
+    FinSi
+    Si enReappro(p3) Alors
+        nbReappro <- nbReappro + 1
+    FinSi
+    Si enReappro(p4) Alors
+        nbReappro <- nbReappro + 1
+    FinSi
+    Afficher "Valeur totale : ", total
+    Afficher "Produits a recommander : ", nbReappro
+Fin

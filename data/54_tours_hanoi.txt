@@ -1,0 +1,13 @@
+Algorithme ToursHanoi
+Procedure hanoi(n : entier, source : entier, cible : entier, aux : entier)
+    Si n > 0 Alors
+        hanoi(n - 1, source, aux, cible)
+        Afficher "Deplacer disque ", n, " de ", source, " vers ", cible
+        hanoi(n - 1, aux, cible, source)
+    FinSi
+FinProcedure
+Variable n : entier
+Debut
+    n <- 3
+    hanoi(n, 1, 3, 2)
+Fin

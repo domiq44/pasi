@@ -1,0 +1,49 @@
+Algorithme CasLimitesBouclesVides
+Variable i, total : entier
+Debut
+Afficher "=== Cas limites boucles ==="
+Afficher ""
+Afficher "1. Pour start > end step positif (vide) :"
+total <- 0
+Pour i de 10 a 1 pas 1
+    total <- total + 1
+FinPour
+Afficher "   Iterations : ", total, " (attendu 0)"
+Afficher ""
+Afficher "2. Pour start < end step negatif (vide) :"
+total <- 0
+Pour i de 1 a 10 pas -1
+    total <- total + 1
+FinPour
+Afficher "   Iterations : ", total, " (attendu 0)"
+Afficher ""
+Afficher "3. Pour start = end (1 iteration) :"
+total <- 0
+Pour i de 5 a 5 pas 1
+    total <- total + 1
+FinPour
+Afficher "   Iterations : ", total, " (attendu 1)"
+Afficher ""
+Afficher "4. TantQue faux au depart (vide) :"
+total <- 0
+i <- 10
+TantQue i < 5 Faire
+    total <- total + 1
+    i <- i + 1
+FinTantQue
+Afficher "   Iterations : ", total, " (attendu 0)"
+Afficher ""
+Afficher "5. Repeter/Jusqu'a vrai immediat (1 iteration) :"
+total <- 0
+Repeter
+    total <- total + 1
+Jusqu'a Vrai
+Afficher "   Iterations : ", total, " (attendu 1)"
+Afficher ""
+Afficher "6. Pour step 2 : 1, 3, 5, 7, 9"
+total <- 0
+Pour i de 1 a 10 pas 2
+    total <- total + 1
+FinPour
+Afficher "   Iterations : ", total, " (attendu 5)"
+Fin

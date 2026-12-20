@@ -1,0 +1,29 @@
+Algorithm EnglishDemo
+Declare x, y, i, total : integer
+Declare name : string
+Declare ok : boolean
+Begin
+Read x
+Read name
+total <- 0
+For i from 1 to 5 step 2
+    total <- total + i
+EndFor
+While x < 10 Do
+    x <- x + 1
+EndWhile
+y <- 0
+Repeat
+    y <- y + 2
+Until y >= 6
+If x >= 10 and y = 6 Then
+    Output "Success:", name, x, y, total
+Else
+    Output "Failure"
+EndIf
+If not Faux Then
+    Output "Not works"
+EndIf
+ok <- True
+Output ok
+End

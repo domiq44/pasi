@@ -1,0 +1,13 @@
+Algorithme PyramideEtoilesChaineVariable
+Variable i, j, lignes : entier
+Variable ligne : chaine
+Debut
+lignes <- 5
+Pour i de 1 a lignes
+    ligne <- ""
+    Pour j de 1 a i
+        ligne <- ligne + "* "
+    FinPour
+    Afficher ligne
+FinPour
+Fin

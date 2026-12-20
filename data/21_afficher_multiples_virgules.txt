@@ -1,0 +1,14 @@
+Algorithme AfficherMultiplesVirgules
+Variable a : entier
+Variable b : reel
+Variable c : chaine
+Variable d : booleen
+Variable e : entier
+Debut
+a <- 42
+b <- 3.14
+c <- "hello, world"
+d <- Vrai
+e <- 100
+Afficher "Entier : ", a, " | Reel : ", b, " | Chaine : ", c, " | Booleen : ", d, " | Autre : ", e
+Fin

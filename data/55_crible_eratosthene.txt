@@ -1,0 +1,26 @@
+Algorithme CribleEratosthene
+Variable t[100] : booleen
+Variable i, j, limite : entier
+Debut
+    limite <- 30
+    Pour i de 0 a limite
+        t[i] <- Vrai
+    FinPour
+    t[0] <- Faux
+    t[1] <- Faux
+    Pour i de 2 a limite
+        Si t[i] = Vrai Alors
+            j <- i * 2
+            TantQue j <= limite Faire
+                t[j] <- Faux
+                j <- j + i
+            FinTantQue
+        FinSi
+    FinPour
+    Afficher "Nombres premiers jusqu a ", limite, " :"
+    Pour i de 0 a limite
+        Si t[i] = Vrai Alors
+            Afficher i
+        FinSi
+    FinPour
+Fin

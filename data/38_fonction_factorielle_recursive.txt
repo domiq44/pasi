@@ -1,0 +1,14 @@
+Algorithme FonctionFactorielleRecursive
+Fonction factorielle(n : entier) : entier
+    Si n <= 1 Alors
+        Retourner 1
+    Sinon
+        Retourner n * factorielle(n - 1)
+    FinSi
+FinFonction
+Variable r : entier
+Debut
+    r <- factorielle(10)
+    Afficher "Factorielle de 10 : ", r
+    Afficher "Factorielle de 0 : ", factorielle(0)
+Fin

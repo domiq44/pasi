@@ -1,0 +1,25 @@
+# clang-analyzer-security.* is excluded: insecureAPI flags every
+# snprintf/fprintf/memcpy without analysing the bounds this project
+# passes (snprintf size argument, memcpy length checked against the
+# destination, safe_* wrappers in utils.c), and the C11 Annex K *_s
+# variants it suggests are not available in glibc; ArrayBound reports
+# taint-based potential accesses that are in fact bounded (e.g. endptr
+# into the NUL-terminated fgets buffer in vm.c). Genuine memory errors
+# are covered by ASan/UBSan and the parser fuzzer. Other analyzer
+# checks remain enabled and blocking.
+Checks: 'clang-diagnostic-*,clang-analyzer-*,-clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-clang-analyzer-security.ArrayBound,bugprone-*,performance-*,portability-*,modernize-*,readability-*,-readability-magic-numbers,-readability-function-cognitive-complexity,-modernize-use-trailing-return-type,-google-readability-todo,-cppcoreguidelines-avoid-magic-numbers,-cppcoreguidelines-pro-bounds-pointer-arithmetic,-cppcoreguidelines-pro-bounds-constant-array-index,-cppcoreguidelines-pro-type-member-init,-cppcoreguidelines-pro-type-vararg,-cppcoreguidelines-owning-memory,-hicpp-avoid-c-arrays,-hicpp-signed-bitwise,-llvmlibc-restrict-system-libc-headers,-altera-struct-pack-align'
+WarningsAsErrors: '*'
+HeaderFilterRegex: 'include/.*'
+CheckOptions:
+  - key: readability-identifier-naming.ClassCase
+    value: CamelCase
+  - key: readability-identifier-naming.StructCase
+    value: CamelCase
+  - key: readability-identifier-naming.EnumCase
+    value: CamelCase
+  - key: readability-identifier-naming.FunctionCase
+    value: lower_case
+  - key: readability-identifier-naming.VariableCase
+    value: lower_case
+  - key: readability-identifier-naming.PrivateMemberSuffix
+    value: _

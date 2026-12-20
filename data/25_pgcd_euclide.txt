@@ -1,0 +1,14 @@
+Algorithme PgcdEuclide
+Variable a, b, r : entier
+Debut
+Afficher "Entier a : "
+Lire a
+Afficher "Entier b : "
+Lire b
+TantQue b <> 0 Faire
+    r <- a % b
+    a <- b
+    b <- r
+FinTantQue
+Afficher "PGCD : ", a
+Fin

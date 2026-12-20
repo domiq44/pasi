@@ -1,0 +1,25 @@
+Algorithme HorlogeSecondes
+Variable h, m, s : entier
+Debut
+Pour h de 0 a 2
+    Pour m de 0 a 1
+        Pour s de 0 a 5
+            Si h < 10 Alors
+                Afficher "0", h, ":", 
+            Sinon
+                Afficher h, ":",
+            FinSi
+            Si m < 10 Alors
+                Afficher "0", m, ":", 
+            Sinon
+                Afficher m, ":",
+            FinSi
+            Si s < 10 Alors
+                Afficher "0", s
+            Sinon
+                Afficher s
+            FinSi
+        FinPour
+    FinPour
+FinPour
+Fin

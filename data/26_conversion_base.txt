@@ -1,0 +1,40 @@
+Algorithme ConversionBase
+Variable n, base, reste : entier
+Variable resultat : chaine
+Debut
+Afficher "Nombre decimal : "
+Lire n
+Afficher "Base (2, 8, 16) : "
+Lire base
+resultat <- ""
+Repeter
+    reste <- n % base
+    Si reste < 10 Alors
+        resultat <- reste + resultat
+    Sinon
+        Si reste = 10 Alors
+            resultat <- "A" + resultat
+        Sinon
+            Si reste = 11 Alors
+                resultat <- "B" + resultat
+            Sinon
+                Si reste = 12 Alors
+                    resultat <- "C" + resultat
+                Sinon
+                    Si reste = 13 Alors
+                        resultat <- "D" + resultat
+                    Sinon
+                        Si reste = 14 Alors
+                            resultat <- "E" + resultat
+                        Sinon
+                            resultat <- "F" + resultat
+                        FinSi
+                    FinSi
+                FinSi
+            FinSi
+        FinSi
+    FinSi
+    n <- (n - reste) / base
+Jusqu'a n = 0
+Afficher "Resultat : ", resultat
+Fin

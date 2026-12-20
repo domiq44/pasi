@@ -1,0 +1,15 @@
+Algorithme PourDansPourDansTantQue
+Variable i, j, k, total : entier
+Debut
+total <- 0
+i <- 1
+TantQue i <= 3 Faire
+    Pour j de 1 a 2
+        Pour k de 1 a 3
+            total <- total + i * j * k
+        FinPour
+    FinPour
+    i <- i + 1
+FinTantQue
+Afficher "Total : ", total
+Fin

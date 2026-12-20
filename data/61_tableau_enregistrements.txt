@@ -1,0 +1,20 @@
+Algorithme TableauEnregistrements
+Enregistrement Point
+    Variable x : entier
+    Variable y : entier
+FinEnregistrement
+Variable t[3] : Point
+Debut
+    t[0].x <- 1
+    t[0].y <- 2
+    t[1].x <- 3
+    t[1].y <- 4
+    t[2].x <- 5
+    t[2].y <- 6
+    Afficher t[0].x
+    Afficher t[0].y
+    Afficher t[1].x
+    Afficher t[1].y
+    Afficher t[2].x
+    Afficher t[2].y
+Fin

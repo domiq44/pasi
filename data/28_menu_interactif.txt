@@ -1,0 +1,50 @@
+Algorithme MenuInteractif
+Variable choix, x, y, res : entier
+Variable continuer : booleen
+Debut
+continuer <- Vrai
+Repeter
+    Afficher "=== CALCULATRICE ==="
+    Afficher "1. Addition"
+    Afficher "2. Soustraction"
+    Afficher "3. Multiplication"
+    Afficher "4. Division"
+    Afficher "5. Quitter"
+    Afficher "Choix : "
+    Lire choix
+    Si choix >= 1 et choix <= 4 Alors
+        Afficher "x : "
+        Lire x
+        Afficher "y : "
+        Lire y
+        Si choix = 1 Alors
+            res <- x + y
+            Afficher "Resultat : ", res
+        Sinon
+            Si choix = 2 Alors
+                res <- x - y
+                Afficher "Resultat : ", res
+            Sinon
+                Si choix = 3 Alors
+                    res <- x * y
+                    Afficher "Resultat : ", res
+                Sinon
+                    Si y <> 0 Alors
+                        res <- x / y
+                        Afficher "Resultat : ", res
+                    Sinon
+                        Afficher "Erreur : division par zero"
+                    FinSi
+                FinSi
+            FinSi
+        FinSi
+    Sinon
+        Si choix = 5 Alors
+            continuer <- Faux
+            Afficher "Au revoir !"
+        Sinon
+            Afficher "Choix invalide"
+        FinSi
+    FinSi
+Jusqu'a continuer = Faux
+Fin

@@ -1,0 +1,32 @@
+Algorithme ValidationEntreeBoucle
+Variable choix, nombre : entier
+Variable valide : booleen
+Debut
+Repeter
+    Afficher "Menu :"
+    Afficher "1. Option A"
+    Afficher "2. Option B"
+    Afficher "3. Quitter"
+    Afficher "Votre choix (1-3) : "
+    Lire choix
+    valide <- Vrai
+    Si choix < 1 Alors
+        Afficher "Erreur : choix trop petit"
+        valide <- Faux
+    Sinon
+        Si choix > 3 Alors
+            Afficher "Erreur : choix trop grand"
+            valide <- Faux
+        FinSi
+    FinSi
+Jusqu'a valide = Vrai
+Si choix = 1 Alors
+    Afficher "Option A selectionnee"
+Sinon
+    Si choix = 2 Alors
+        Afficher "Option B selectionnee"
+    Sinon
+        Afficher "Au revoir !"
+    FinSi
+FinSi
+Fin

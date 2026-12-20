@@ -1,0 +1,12 @@
+Algorithme EnregistrementPoint
+Enregistrement Point
+    Variable x : reel
+    Variable y : reel
+FinEnregistrement
+Variable p : Point
+Debut
+    p.x <- 3
+    p.y <- 4.5
+    Afficher "x = ", p.x
+    Afficher "y = ", p.y
+Fin

@@ -1,0 +1,19 @@
+Algorithme FonctionDistanceCarreePoints
+Enregistrement Point
+    Variable x : reel
+    Variable y : reel
+FinEnregistrement
+Fonction distanceCarree(a : Point, b : Point) : reel
+    Variable dx, dy : reel
+    dx <- b.x - a.x
+    dy <- b.y - a.y
+    Retourner dx * dx + dy * dy
+FinFonction
+Variable p1, p2 : Point
+Debut
+    p1.x <- 0
+    p1.y <- 0
+    p2.x <- 3
+    p2.y <- 4
+    Afficher "Distance au carre : ", distanceCarree(p1, p2)
+Fin

@@ -1,0 +1,48 @@
+Algorithme AnalyseSegmentsComplet
+Enregistrement Point
+    Variable x : reel
+    Variable y : reel
+FinEnregistrement
+Fonction distanceCarree(a : Point, b : Point) : reel
+    Variable dx, dy : reel
+    dx <- b.x - a.x
+    dy <- b.y - a.y
+    Retourner dx * dx + dy * dy
+FinFonction
+Fonction milieu(a : Point, b : Point) : Point
+    Variable m : Point
+    m.x <- (a.x + b.x) / 2
+    m.y <- (a.y + b.y) / 2
+    Retourner m
+FinFonction
+Procedure afficherSegment(nom : chaine, a : Point, b : Point)
+    Variable m : Point
+    m <- milieu(a, b)
+    Afficher "Segment : ", nom
+    Afficher "Longueur au carre : ", distanceCarree(a, b)
+    Afficher "Milieu x : ", m.x
+    Afficher "Milieu y : ", m.y
+FinProcedure
+Variable p1, p2, p3, p4 : Point
+Variable d1, d2 : reel
+Debut
+    p1.x <- 0
+    p1.y <- 0
+    p2.x <- 3
+    p2.y <- 4
+    p3.x <- 1
+    p3.y <- 1
+    p4.x <- 1
+    p4.y <- 5
+    afficherSegment("AB", p1, p2)
+    afficherSegment("CD", p3, p4)
+    d1 <- distanceCarree(p1, p2)
+    d2 <- distanceCarree(p3, p4)
+    Afficher "AB au carre : ", d1
+    Afficher "CD au carre : ", d2
+    Si d1 > d2 Alors
+        Afficher "Le plus long : AB"
+    Sinon
+        Afficher "Le plus long : CD"
+    FinSi
+Fin

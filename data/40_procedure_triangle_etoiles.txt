@@ -1,0 +1,15 @@
+Algorithme ProcedureTriangleEtoiles
+Procedure afficherTriangle(n : entier)
+    Variable ligneIdx, colIdx : entier
+    Variable ligne : chaine
+    Pour ligneIdx de 1 a n
+        ligne <- ""
+        Pour colIdx de 1 a ligneIdx
+            ligne <- ligne + "* "
+        FinPour
+        Afficher ligne
+    FinPour
+FinProcedure
+Debut
+    afficherTriangle(4)
+Fin

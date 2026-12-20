@@ -1,0 +1,25 @@
+Algorithme OperateursComparaisonChaines
+Variable s1, s2 : chaine
+Debut
+s1 <- "abc"
+s2 <- "abd"
+Afficher "s1 = ", s1, " | s2 = ", s2
+Afficher "s1 = s2 : ", s1 = s2
+Afficher "s1 <> s2 : ", s1 <> s2
+Afficher "s1 < s2 : ", s1 < s2
+Afficher "s1 > s2 : ", s1 > s2
+Afficher "s1 <= s2 : ", s1 <= s2
+Afficher "s1 >= s2 : ", s1 >= s2
+Afficher ""
+s1 <- "zebre"
+s2 <- "pomme"
+Afficher "s1 = ", s1, " | s2 = ", s2
+Afficher "s1 < s2 : ", s1 < s2
+Afficher "s1 > s2 : ", s1 > s2
+Afficher ""
+s1 <- "aa"
+s2 <- "aaa"
+Afficher "s1 = ", s1, " | s2 = ", s2
+Afficher "s1 < s2 : ", s1 < s2
+Afficher "s1 <= s2 : ", s1 <= s2
+Fin

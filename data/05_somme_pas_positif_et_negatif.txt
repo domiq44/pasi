@@ -1,0 +1,15 @@
+Algorithme SommePasPositifEtNegatif
+Variable i, j, somme, compteur : entier
+Debut
+somme <- 0
+compteur <- 0
+Pour i de 1 a 100 pas 3
+    somme <- somme + i
+    compteur <- compteur + 1
+FinPour
+Afficher "Somme:", somme
+Afficher "Nombre de termes:", compteur
+Pour j de 5 a 1 pas -1
+    Afficher "Compte a rebours:", j
+FinPour
+Fin

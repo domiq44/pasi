@@ -1,0 +1,12 @@
+Algorithme FactorielleAvecTantQue
+Variable n, i, factorielle : entier
+Debut
+n <- 10
+factorielle <- 1
+i <- 1
+TantQue i <= n Faire
+    factorielle <- factorielle * i
+    i <- i + 1
+FinTantQue
+Afficher "Factorielle de", n, ":", factorielle
+Fin

@@ -1,0 +1,21 @@
+Algorithme TriInsertion
+Variable t[5] : entier
+Variable i, j, cle : entier
+Debut
+    t[0] <- 5
+    t[1] <- 2
+    t[2] <- 8
+    t[3] <- 1
+    t[4] <- 9
+    Afficher "Avant tri : ", t[0], " ", t[1], " ", t[2], " ", t[3], " ", t[4]
+    Pour i de 1 a 4
+        cle <- t[i]
+        j <- i - 1
+        TantQue j >= 0 et t[j] > cle Faire
+            t[j + 1] <- t[j]
+            j <- j - 1
+        FinTantQue
+        t[j + 1] <- cle
+    FinPour
+    Afficher "Apres tri : ", t[0], " ", t[1], " ", t[2], " ", t[3], " ", t[4]
+Fin

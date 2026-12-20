@@ -1,0 +1,77 @@
+Algorithme BulletinClasseComplet
+Enregistrement Etudiant
+    Variable nom : chaine
+    Variable note1 : reel
+    Variable note2 : reel
+    Variable note3 : reel
+FinEnregistrement
+Fonction moyenne(e : Etudiant) : reel
+    Retourner (e.note1 + e.note2 + e.note3) / 3
+FinFonction
+Fonction estAdmis(e : Etudiant) : booleen
+    Retourner moyenne(e) >= 10
+FinFonction
+Fonction mention(e : Etudiant) : chaine
+    Variable m : reel
+    m <- moyenne(e)
+    Si m >= 16 Alors
+        Retourner "Tres bien"
+    Sinon
+        Si m >= 12 Alors
+            Retourner "Bien"
+        Sinon
+            Si m >= 10 Alors
+                Retourner "Passable"
+            Sinon
+                Retourner "Non admis"
+            FinSi
+        FinSi
+    FinSi
+FinFonction
+Procedure afficherEtudiant(e : Etudiant)
+    Afficher "Nom : ", e.nom
+    Afficher "Moyenne : ", moyenne(e)
+    Afficher "Mention : ", mention(e)
+FinProcedure
+Variable e1, e2, e3 : Etudiant
+Variable nbAdmis : entier
+Variable moyenneClasse : reel
+Debut
+    e1.nom <- "Alice"
+    e1.note1 <- 14
+    e1.note2 <- 12
+    e1.note3 <- 16
+    e2.nom <- "Bob"
+    e2.note1 <- 9
+    e2.note2 <- 11
+    e2.note3 <- 10
+    e3.nom <- "Chloe"
+    e3.note1 <- 8
+    e3.note2 <- 9
+    e3.note3 <- 7
+    afficherEtudiant(e1)
+    afficherEtudiant(e2)
+    afficherEtudiant(e3)
+    nbAdmis <- 0
+    Si estAdmis(e1) Alors
+        nbAdmis <- nbAdmis + 1
+    FinSi
+    Si estAdmis(e2) Alors
+        nbAdmis <- nbAdmis + 1
+    FinSi
+    Si estAdmis(e3) Alors
+        nbAdmis <- nbAdmis + 1
+    FinSi
+    moyenneClasse <- (moyenne(e1) + moyenne(e2) + moyenne(e3)) / 3
+    Afficher "Admis : ", nbAdmis
+    Afficher "Moyenne de classe : ", moyenneClasse
+    Si moyenne(e1) >= moyenne(e2) et moyenne(e1) >= moyenne(e3) Alors
+        Afficher "Meilleur : ", e1.nom
+    Sinon
+        Si moyenne(e2) >= moyenne(e3) Alors
+            Afficher "Meilleur : ", e2.nom
+        Sinon
+            Afficher "Meilleur : ", e3.nom
+        FinSi
+    FinSi
+Fin

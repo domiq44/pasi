@@ -1,0 +1,16 @@
+Algorithme NombresPremiersBouclesImbriquees
+Variable n, d, diviseurs : entier
+Debut
+Afficher "Nombres premiers jusqu a 30:"
+Pour n de 2 a 30
+    diviseurs <- 0
+    Pour d de 1 a n
+        Si n % d = 0 Alors
+            diviseurs <- diviseurs + 1
+        FinSi
+    FinPour
+    Si diviseurs = 2 Alors
+        Afficher n
+    FinSi
+FinPour
+Fin

@@ -1,0 +1,19 @@
+Algorithme FonctionBooleenneMajeur
+Fonction estMajeur(age : entier) : booleen
+    Retourner age >= 18
+FinFonction
+Variable aliceAge, bobAge : entier
+Debut
+    aliceAge <- 20
+    bobAge <- 15
+    Afficher "Alice majeure : ", estMajeur(aliceAge)
+    Afficher "Bob majeur : ", estMajeur(bobAge)
+    Si estMajeur(aliceAge) Alors
+        Afficher "Acces autorise"
+    FinSi
+    Si estMajeur(bobAge) Alors
+        Afficher "Acces autorise"
+    Sinon
+        Afficher "Acces refuse"
+    FinSi
+Fin

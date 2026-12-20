@@ -1,0 +1,10 @@
+Algorithme ProcedureTableMultiplication
+Procedure afficherTable(n : entier, limite : entier)
+    Variable i : entier
+    Pour i de 1 a limite
+        Afficher n, "x", i, "=", n * i
+    FinPour
+FinProcedure
+Debut
+    afficherTable(7, 3)
+Fin

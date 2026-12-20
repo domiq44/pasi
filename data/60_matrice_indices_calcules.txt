@@ -1,0 +1,14 @@
+Algorithm MatriceIndicesCalcules
+Variable m[2][2] : entier
+Variable i, j : entier
+Begin
+    Pour i de 0 a 1
+        Pour j de 0 a 1
+            m[i][j] <- i + j
+        FinPour
+    FinPour
+    Afficher m[0][0]
+    Afficher m[0][1]
+    Afficher m[1][0]
+    Afficher m[1][1]
+End
